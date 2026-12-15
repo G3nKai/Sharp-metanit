@@ -1,6 +1,18 @@
-var builder = WebApplication.CreateBuilder(args);
-var app = builder.Build();
+using (ApplicationContext db = new ApplicationContext())
+{
+    User tom = new User { Name = "Tom", Age = 33 };
+    User bob = new User { Name = "Bob", Age = 26 };
+    User alice = new User { Name = "Alice", Age = 31 };
 
-app.MapGet("/", () => "Hello World!");
+    db.Users.Add(tom);
+    db.Users.Add(bob);
+    db.Users.Add(alice);
+    db.SaveChanges();
 
-app.Run();
+    var users = db.Users.ToList();
+    Console.WriteLine("All users:");
+    foreach (User u in users)
+    {
+        Console.WriteLine($"{u.Id}.{u.Name} - {u.Age}");
+    }
+}
