@@ -4,9 +4,21 @@ using Microsoft.Extensions.Configuration;
 
 var builder = WebApplication.CreateBuilder(args);
 
-using (ApplicationContext db = new ApplicationContext())
-{
+builder.Configuration
+    .SetBasePath(Directory.GetCurrentDirectory())
+    .AddJsonFile("appsettings.json", optional: true, reloadOnChange: true);
 
+var app = builder.Build();
+
+var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
+
+var optionsBuilder = new DbContextOptionsBuilder<ApplicationContext>();
+var options = optionsBuilder.UseSqlite(connectionString).Options;
+
+using (ApplicationContext db = new ApplicationContext(options))
+{
+    db.Database.Migrate(); // Apply migrations to the database
+    await db.Database.MigrateAsync(); // Apply migrations to the database asynchronously
     // Add a new user
     User user = new User { Name = "Tom", Age = 36 };
     db.Users.Add(user);
@@ -19,5 +31,3 @@ using (ApplicationContext db = new ApplicationContext())
         Console.WriteLine($"{u.Id}.{u.Name} - {u.Age}");
     }
 }
-
-app.Run();

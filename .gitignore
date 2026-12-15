@@ -30,3 +30,4 @@ secrets.json
 *.sqlite3
 
 # Keep EF Core migration source files (usually in Migrations/) tracked.
+Migrations/
