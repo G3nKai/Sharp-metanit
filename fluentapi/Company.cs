@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations.Schema;
 
-//[NotMapped]
+[NotMapped]
 public class Company
 {
     public int Id { get; set; }
